@@ -1,0 +1,73 @@
+// dmarc-lens bundled public suffix SUBSET.
+//
+// This is a small hand-picked subset of rules from the Mozilla Public Suffix
+// List, which is distributed under the Mozilla Public License 2.0. It covers
+// common generic TLDs, a few multi-label country suffixes, and the wildcard
+// and exception examples needed to exercise the matching algorithm. It is NOT
+// complete: an organizational domain under a suffix missing from this file can
+// be computed wrongly. For real use, download the full list yourself and pass
+// it with --psl. dmarc-lens never downloads it for you.
+//
+// Format: one rule per line, "*." wildcard rules, "!" exception rules,
+// "//" comments. A domain matching no rule falls back to the implicit "*" rule
+// (its last label is treated as the public suffix).
+
+// ===BEGIN ICANN DOMAINS===
+com
+net
+org
+edu
+gov
+int
+mil
+info
+biz
+io
+co
+me
+us
+ca
+de
+fr
+nl
+eu
+
+uk
+co.uk
+org.uk
+ac.uk
+gov.uk
+ltd.uk
+plc.uk
+me.uk
+
+au
+com.au
+net.au
+org.au
+edu.au
+gov.au
+
+jp
+co.jp
+ne.jp
+or.jp
+ac.jp
+*.kawasaki.jp
+!city.kawasaki.jp
+
+br
+com.br
+net.br
+
+nz
+co.nz
+
+co.za
+
+in
+co.in
+
+*.ck
+!www.ck
+// ===END ICANN DOMAINS===
